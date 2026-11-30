@@ -26,7 +26,7 @@ Automated tests for the [Toolshop](https://practicesoftwaretesting.com) demo sho
    copy .env.example .env
    ```
 
-   `.env` already holds the Toolshop website URL (`TOOLSHOP_URL`) and API URL (`TOOLSHOP_API_URL`). Only change them if your trainer gives you different ones.
+   `.env` already holds the Toolshop website URL (`https://practicesoftwaretesting.com/`) and API URL (`https://api.practicesoftwaretesting.com/products`).
 
 3. **Run** the tests:
 
