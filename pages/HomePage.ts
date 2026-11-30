@@ -6,6 +6,9 @@ export class HomePage {
   readonly inStockCards: Locator;
   readonly sortSelect: Locator;     // the sort dropdown
   readonly productPrices: Locator;  // every price shown in the product grid
+  readonly searchBox: Locator;
+  readonly searchButton: Locator;
+  readonly productNames: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -16,11 +19,15 @@ export class HomePage {
     
     this.sortSelect = page.locator('[data-test="sort"]');
     this.productPrices = page.locator('[data-test="product-price"]');
+    this.searchBox = page.getByRole("textbox", { name: "Search" });
+    this.searchButton = page.getByRole("button", { name: "Search" });
+    this.productNames = this.productCards.getByRole("heading");
   }
 
   async open() {
     await this.page.goto("/");
   }
+  
 
   async openInStockProduct(index: number) {
     await this.inStockCards.nth(index).click();
@@ -41,4 +48,14 @@ export class HomePage {
     const texts = await this.productPrices.allInnerTexts(); // e.g. ["$14.15", "$1,299.00"]
     return texts.map((text) => Number(text.replace(/[^0-9.]/g, ""))); // drop "$" and ","
   }
+  async searchFor(term: string) {
+  await this.searchBox.fill(term);
+  await this.searchButton.click();
+}
+
+// true only if at least one product is shown and every name contains the term
+async allProductNamesContain(term: string): Promise<boolean> {
+  const names = await this.productNames.allTextContents();
+  return names.length > 0 && names.every((name) => name.toLowerCase().includes(term.toLowerCase()));
+}
 }

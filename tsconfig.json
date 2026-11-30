@@ -11,5 +11,5 @@
     "noUnusedParameters": true,
     "noImplicitReturns": true,
   },
-  "include": ["src", "tests", "scripts", "playwright.config.ts", "features"]
+  "include": ["src", "tests", "scripts", "playwright.config.ts", "features", "personal-folder/flaky.spec.ts"]
 }
