@@ -36,6 +36,14 @@ export class CartsApi {
       });
     }
 
+    // Send POST /carts/{cartId} with no quantity, to test that the API rejects it
+    async addItemWithoutQuantity(cartId: string, productId: string) {
+      return this.request.post(`${this.baseUrl}/carts/${cartId}`, {
+        headers: this.headers,
+        data: { product_id: productId },
+      });
+    }
+
     // Send GET /carts/{cartId} to fetch the current contents of a cart
     async getCart(cartId: string) {
         return this.request.get(`${this.baseUrl}/carts/${cartId}`);
