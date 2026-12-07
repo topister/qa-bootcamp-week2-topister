@@ -9,4 +9,6 @@ test("GET /products returns 200 and product list data", async ({ request }) => {
   const body = await response.json();
   expect(body.total).toBeGreaterThan(0);
   expect(Array.isArray(body.data)).toBe(true);
+  expect(body.data.length).toBeGreaterThan(0);
+  expect(body.data[0]).toHaveProperty("name");
 });
