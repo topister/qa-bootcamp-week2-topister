@@ -3,9 +3,6 @@ import { HomePage } from "../pages/HomePage";
 import { ProductPage } from "../pages/ProductPage";
 import { CartPage } from "../pages/CartPage";
 
-const toCents = (text: string) => Math.round(Number(text.replace(/[^0-9.]/g, "")) * 100);
-const toMoney = (cents: number) => `$${(cents / 100).toFixed(2)}`;
-
 test("TO-35 DB-101: add multiple products to cart and verify prices and total", async ({ page }) => {
   const home = new HomePage(page);
   const product = new ProductPage(page);
@@ -27,7 +24,7 @@ test("TO-35 DB-101: add multiple products to cart and verify prices and total", 
 
     const name = (await product.name.innerText()).trim();
     names.push(name);
-    priceInCents[name] = toCents(await product.unitPrice.innerText());
+    priceInCents[name] = await product.getPriceInCents();
 
     await product.addToCart();
     await expect(product.cartQuantity).toHaveText(String(index + 1));
@@ -39,11 +36,11 @@ test("TO-35 DB-101: add multiple products to cart and verify prices and total", 
 
   for (const name of names) {
     await expect(cart.row(name)).toBeVisible();
-    await expect(cart.unitPrice(name)).toHaveText(toMoney(priceInCents[name]));
-    await expect(cart.lineTotal(name)).toHaveText(toMoney(priceInCents[name])); // quantity 1
+    await cart.expectUnitPrice(name, priceInCents[name]);
+    await cart.expectLineTotal(name, priceInCents[name]); // quantity 1
   }
 
   // Verify the cart total is the sum of the prices
   const expectedTotal = Object.values(priceInCents).reduce((sum, cents) => sum + cents, 0);
-  await expect(cart.total).toHaveText(toMoney(expectedTotal));
+  await cart.expectTotal(expectedTotal);
 });

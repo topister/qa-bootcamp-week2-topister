@@ -15,6 +15,15 @@ export class ProductPage {
     this.cartQuantity = page.locator('[data-test="cart-quantity"]');
   }
 
+  private toCents(text: string): number {
+    return Math.round(Number(text.replace(/[^0-9.]/g, "")) * 100);
+  }
+
+  async getPriceInCents(): Promise<number> {
+    const priceText = await this.unitPrice.innerText();
+    return this.toCents(priceText);
+  }
+
   async addToCart() {
     await this.addToCartButton.click();
   }
