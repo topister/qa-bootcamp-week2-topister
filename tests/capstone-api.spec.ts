@@ -35,9 +35,8 @@ test('C4 Add to a cart', async ({ request }) => {
     expect(cart.cart_items[0].product.id).toBe(product.id);
     expect(cart.cart_items[0].product.name).toBe(product.name); // right id AND right details
   } finally {
-    // Cleanup: remove the cart so the shared site isn't left with stray data.
-    const deleteRes = await cartsApi.deleteCart(cartId);
-    console.log('DELETE status:', deleteRes.status());
-    expect([200, 204]).toContain(deleteRes.status());
+      // Cleanup: remove the cart so the shared site isn't left with stray data.
+      const deleteRes = await cartsApi.deleteCart(cartId);
+      expect.soft([200, 204]).toContain(deleteRes.status());
   }
 });
